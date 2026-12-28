@@ -2,7 +2,9 @@
 
 ### [Лр №1. Регрессия: качество вина](./lab1)
 
-Датасет - [Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality)
+**Задача:** предсказать оценку качества вина по его физико-химическим свойствам.
+
+**Датасет** - [Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality)
 
 | Модель | R² на тесте | MAE на тесте |
 |---|---|---|
@@ -13,7 +15,9 @@
 
 ### [Лр №2. Классификация: премиальное вино](./lab2/)
 
-Датасет - [Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality)
+**Задача:** определить, относится ли вино к премиальным (`premium = 1`, если `quality ≥ 7`, иначе `0`).
+
+**Датасет** - [Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality)
 
 | Модель | Порог | F1 на тесте | PR-AUC на тесте |
 |---|---|---|---|
@@ -24,9 +28,59 @@
 
 ### [Лр №3. Обучение без учителя: клиенты оптовика](./lab3/)
 
-Датасет - [Wholesale customers](https://archive.ics.uci.edu/dataset/292/wholesale+customers)
+**Задача:** сегментировать 440 клиентов оптовика по годовым закупкам в шести категориях.
+
+**Датасет** - [Wholesale customers](https://archive.ics.uci.edu/dataset/292/wholesale+customers)
 
 | Вариант | k | Silhouette | ARI с Channel | Размер самого маленького кластера |
 |---|---|---|---|---|
 | Исходные данные | 2 | 0.614 | 0.167 | 36 |
 | Логарифм | 2 | 0.290 | 0.514 | 188 |
+
+---
+
+### [Лр №4. Байесовская сеть](./lab4/)
+
+**Задача:** построить, обучить и сравнить ручную и автоматически выученную байесовские сети.
+
+**Датасет** - [Energy Efficiency](https://archive.ics.uci.edu/dataset/242/energy+efficiency)
+
+| Модель | Balanced accuracy | Log-loss |
+|---|---|---|
+| Всегда самый частый класс | 0.333 | — |
+| Ручная сеть | 0.903 | 0.185 |
+| Автоматическая сеть | 0.916 | 0.280 |
+| Наивный байес | 0.706 | 0.579 |
+
+---
+
+### Запуск
+
+**Требования:** 
+* Python 3.12+
+* Доступ в интернет — датасеты скачиваются с сайта UCI автоматически при выполнении ноутбука.
+
+```bash
+# 1. Клонировать репозиторий и перейти в него
+git clone <URL-репозитория>
+cd <папка-репозитория>
+
+# 2. Создать и активировать виртуальное окружение
+python -m venv .venv
+source .venv/bin/activate        # Linux / macOS
+# .venv\Scripts\activate         # Windows
+
+# 3. Установить зависимости
+pip install -r lab1/requirements.txt
+pip install -r lab2/requirements.txt
+pip install -r lab3/requirements.txt
+pip install -r lab4/requirements.txt
+
+# 4. Запустить Jupyter
+jupyter notebook
+```
+
+> Можно ставить зависимости только той лр, которую запускаете, — например, `pip install -r lab3/requirements.txt`.
+>
+> Откройте нужный ноутбук в папке `lab1/`, `lab2/`, `lab3/` или `lab4/` и выполните `Run All` — данные загрузятся сами, случайные процессы зафиксированы (`random_state=42`), результаты воспроизводимы.
+
